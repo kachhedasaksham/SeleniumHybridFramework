@@ -1,36 +1,31 @@
 package com.hybrid.framework.tests;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import com.hybrid.framework.base.DriverManager;
+import com.hybrid.framework.pages.GoogleHomePage;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class FirstTest {
-    WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
-        // Automatically downloads the correct ChromeDriver and sets system property
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
+        DriverManager.getDriver();  // initializes driver for this thread
     }
 
     @Test
-    public void validateGoogleTitle() {
-        driver.get("https://www.google.com");
-        String title = driver.getTitle();
-        System.out.println("Page title is: " + title);
-        Assert.assertTrue(title.contains("Google"), "Title does not contain 'Google'");
+    public void searchInGoogle() {
+        GoogleHomePage homePage = new GoogleHomePage();
+        homePage.navigateTo("https://www.google.com");  // ✅ uses the public method
+        homePage.enterSearchTerm("Selenium hybrid framework");
+        homePage.clickSearch();
+        String title = homePage.getPageTitle();
+        Assert.assertTrue(title.contains("Selenium hybrid framework"));
     }
 
     @AfterMethod
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        DriverManager.quitDriver();
     }
 }

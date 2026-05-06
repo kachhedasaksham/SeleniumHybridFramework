@@ -6,6 +6,9 @@ A Java-based test automation framework combining Selenium WebDriver, TestNG, and
 - Maven project management
 - Selenium WebDriver with WebDriverManager
 - TestNG for test execution and assertions
+- Page Object Model with Singleton WebDriver
+- ThreadLocal driver for parallel readiness
+
 
 ## Prerequisites
 - JDK 21+
