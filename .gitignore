@@ -1,0 +1,36 @@
+# Maven build output
+target/
+
+# Logs
+test-logs/
+*.log
+
+# Test reports
+test-output/
+ExtentReport.html
+allure-results/
+allure-report/
+
+# Screenshots (if you capture)
+screenshots/
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Driver binaries (not needed because of WebDriverManager)
+chromedriver
+geckodriver
+msedgedriver
+
+# Environment / sensitive data
+.env
+config/*-secrets.properties
