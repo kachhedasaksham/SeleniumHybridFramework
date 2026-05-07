@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="Hybrid Framework Suite">
+    <listeners>
+        <listener class-name="com.hybrid.framework.listeners.TestListener"/>
+    </listeners>
+    <test name="Google Search Test">
+        <classes>
+            <class name="com.hybrid.framework.tests.FirstTest"/>
+        </classes>
+    </test>
+</suite>
